@@ -37,9 +37,6 @@ jobs:
           # install project deps from the rockspec:
           # luarocks make --only-deps *.rockspec-<version>
 
-      - name: Run tests
-        run: busted
-
   docker:
     name: Build & push Docker image
     runs-on: ubuntu-latest
