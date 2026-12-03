@@ -3,18 +3,16 @@ package = "docker"
 version = "scm"
 
 source = {
-  url = "git://github.com/rokf/lua-docker"
+  url = "git://github.com/mstvb/docker-lua"
 }
 
 description = {
-  summary = "Docker API wrapper",
+  summary = "Lua client for the Docker Engine API",
   detailed = [[
-    This module allows you to manage a Docker Engine
-    by writing Lua code. You can do pretty much all
-    the things you could do with the docker command-line
-    tool.
+    This library provides a Lua client for the Docker Engine API.
+    It exposes Docker operations as methods on a Docker class.
   ]],
-  homepage = "https://github.com/rokf/lua-docker",
+  homepage = "https://github.com/mstvb/docker-lua",
   license = "MIT"
 }
 
