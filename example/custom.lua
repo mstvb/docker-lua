@@ -1,7 +1,7 @@
-local docker = require 'code.docker'
+local Docker = require 'code.docker'
 local utils = require 'example.utils'
 
-local d = docker.new('localhost', '/var/run/docker.sock', 'v1.38')
+local d = Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
 
 -- argument order:
 -- method: string
