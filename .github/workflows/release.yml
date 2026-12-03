@@ -77,10 +77,7 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: true          # signed build provenance (SLSA)
           sbom: true                # attach SBOM for supply-chain transparency
-
-      - name: Print pushed digest
-        run: echo "Image digest: ${{ steps.meta.outputs.version }} @ $(docker buildx imagetools inspect ghcr.io/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }} --format '{{.RepoDigests}}' 2>/dev/null || true)"
-
+          
   release:
     name: Create GitHub release
     runs-on: ubuntu-latest
