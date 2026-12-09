@@ -1,7 +1,7 @@
 local Docker = require 'code.docker'
 local utils = require 'example.utils'
 
-local d = Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
+local d = Docker:new('localhost', '/var/run/docker.sock', 'v1.40')
 
 local new_container_name = 'my_new_container'
 

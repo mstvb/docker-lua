@@ -1,6 +1,6 @@
 package = "docker"
 
-version = "scm"
+version = "scm-1"
 
 source = {
   url = "git://github.com/mstvb/docker-lua"
@@ -18,7 +18,7 @@ description = {
 
 dependencies = {
   "lua >= 5.1",
-  "cjson",
+  "lua-cjson",
   "basexx",
   "http"
 }

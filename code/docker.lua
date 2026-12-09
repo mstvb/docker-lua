@@ -433,7 +433,7 @@ function Docker:new(host, path, version)
   local instance = setmetatable({
     host = host or 'localhost',
     path = path or '/var/run/docker.sock',
-    version = version or 'v1.38'
+    version = version or 'v1.40'
   }, Docker)
 
   return instance

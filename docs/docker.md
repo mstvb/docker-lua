@@ -6,7 +6,7 @@ Build the image from the repository root:
 docker build -t docker-lua .
 ```
 
-Start an interactive Lua 5.4 shell with the library installed:
+Start an interactive shell with Lua 5.3 and the library dependencies installed:
 
 ```sh
 docker run --rm -it docker-lua
@@ -18,7 +18,7 @@ Unix socket into the container:
 ```sh
 docker run --rm \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  docker-lua lua5.4 example/custom.lua
+  docker-lua lua5.3 example/custom.lua
 ```
 
 The image is also built and published to GitHub Container Registry when a

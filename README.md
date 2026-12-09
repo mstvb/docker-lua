@@ -25,7 +25,7 @@ A Lua client for the Docker Engine API. It provides methods for containers, imag
 
 The library is a small HTTP client around Docker Engine endpoints. It has no separate test suite or compatibility matrix in the repository, so functionality should be validated against your Docker Engine version.
 
-The default API version is `v1.38`. Docker compatibility varies by Engine release: if an endpoint or response is not supported by the installed Engine, consult the Engine API documentation for a compatible version.
+The default API version is `v1.40` (the minimum supported API version for current Docker Engines). Docker compatibility varies by Engine release: use an API version supported by the installed Engine, and choose a newer version if that Engine requires it.
 
 ## Prerequisites
 
@@ -37,7 +37,7 @@ The default API version is `v1.38`. Docker compatibility varies by Engine releas
 Lua dependencies:
 
 - `lua >= 5.1`
-- `cjson`
+- `lua-cjson`
 - `basexx`
 - `http`
 
@@ -50,7 +50,7 @@ Clone the repository and install it locally:
 ```sh
 git clone https://github.com/mstvb/docker-lua.git
 cd docker-lua
-luarocks make docker-scm.rockspec
+luarocks make docker-scm-1.rockspec
 luarocks install serpent  # Required by the files in example/
 ```
 
@@ -76,7 +76,7 @@ local Docker = require('code.docker')
 local docker = Docker:new(
   'localhost',
   '/var/run/docker.sock',
-  'v1.38'
+  'v1.40'
 )
 
 local response, err = docker:ping_server()
@@ -94,7 +94,7 @@ Defaults are:
 |---|---|---|
 | `host` | `localhost` | HTTP authority/host name |
 | `path` | `/var/run/docker.sock` | Unix socket path |
-| `version` | `v1.38` | Docker Engine API prefix |
+| `version` | `v1.40` | Docker Engine API prefix |
 
 An empty or omitted constructor is also possible:
 
@@ -105,9 +105,9 @@ local docker = Docker:new()
 All of these constructor forms are supported:
 
 ```lua
-Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
-Docker.new('localhost', '/var/run/docker.sock', 'v1.38')
-Docker('localhost', '/var/run/docker.sock', 'v1.38')
+Docker:new('localhost', '/var/run/docker.sock', 'v1.40')
+Docker.new('localhost', '/var/run/docker.sock', 'v1.40')
+Docker('localhost', '/var/run/docker.sock', 'v1.40')
 ```
 
 ## Response format and error handling
@@ -386,7 +386,7 @@ Grant the current user access to `/var/run/docker.sock`. Many distributions expo
 
 ```lua
 local Docker = require('code.docker')
-local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
+local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.40')
 ```
 
 Docker group membership is effectively root-equivalent for host security. Prefer socket access controls or dedicated administrative environments when appropriate.
@@ -396,7 +396,7 @@ Docker group membership is effectively root-equivalent for host security. Prefer
 Docker Desktop must be running. The standard socket is usually available as `/var/run/docker.sock`:
 
 ```lua
-local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
+local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.40')
 ```
 
 If Docker Desktop exposes a custom socket path, pass that path to `Docker:new`.
@@ -409,7 +409,7 @@ Docker Desktop with WSL 2 is supported when Docker integration is enabled for th
 
 ```lua
 local Docker = require('code.docker')
-local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.38')
+local docker = Docker:new('localhost', '/var/run/docker.sock', 'v1.40')
 ```
 
 Verify the integration inside WSL:
@@ -439,7 +439,7 @@ code/docker.lua                 # Library implementation
 example/example.lua             # Container and image example
 example/custom.lua              # Custom API request example
 example/utils.lua               # Formatting helpers
-docker-scm.rockspec             # LuaRocks package definition
+docker-scm-1.rockspec           # LuaRocks package definition
 .github/workflows/release.yml   # Tag-based release workflow
 SECURITY.md                     # Security policy
 ```
@@ -468,7 +468,7 @@ The workflow currently does not install project dependencies or run a test comma
 ## Known limitations
 
 - Uses Unix socket paths with `lua-http`; native Windows named pipes are unsupported.
-- Defaults to Docker API `v1.38`, which may not match the installed Engine.
+- Defaults to Docker API `v1.40`; use a newer version if required by the installed Engine.
 - HTTP status codes and JSON/streaming response bodies are not fully abstracted.
 - There is no complete method coverage or formal test suite in the repository.
 - Container archive operations, streaming output, and large binary bodies may require additional handling.

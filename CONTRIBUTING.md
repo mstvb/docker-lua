@@ -12,7 +12,7 @@ Thank you for considering a contribution to `docker-lua`.
 Install the library dependencies and the example-only formatter:
 
 ```sh
-luarocks make docker-scm.rockspec
+luarocks make docker-scm-1.rockspec
 luarocks install serpent
 ```
 
@@ -46,7 +46,7 @@ The basic example pulls `alpine:latest`, creates a container, starts it, waits f
 When adding or changing an Engine API wrapper:
 
 - Follow the existing `Docker:perform_request(method, endpoint, query, authority, body)` structure.
-- Keep the API version prefix in `Docker.version`; do not hard-code `/v1.38` in endpoints.
+- Use Docker Engine API v1.40 or later, and keep the API version prefix in `Docker.version`; do not hard-code API versions in endpoints.
 - Pass query parameters as Lua tables.
 - Pass JSON request bodies as Lua tables.
 - Encode registry authentication data as a Lua table through `authority`.
