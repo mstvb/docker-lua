@@ -1,0 +1,4 @@
+# Build context should include only files needed to build and use the image.
+.git
+.github
+*.rock
