@@ -35,8 +35,8 @@ lua -e "local D=require('code.docker'); local d=D:new(); local r,e=d:get_version
 Test destructive or state-changing operations only in a disposable Docker environment:
 
 ```sh
-lua example/custom.lua
-lua example/example.lua
+lua example/create.lua
+lua -e "package.path=package.path..';./?.lua'; local D=require('code.docker'); local d=D:new(); local r,e=d:get_version(); assert(r,e); print(r.body.Version)"
 ```
 
 The basic example pulls `alpine:latest`, creates a container, starts it, waits for it, reads logs, and does not remove the container. Use it only when those operations are safe.

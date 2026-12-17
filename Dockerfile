@@ -20,9 +20,12 @@ WORKDIR /app
 COPY docker-scm-1.rockspec ./
 COPY code/ ./code/
 COPY example/ ./example/
+COPY test/ ./test/
 
 RUN ln -sf /usr/bin/lua5.3 /usr/local/bin/lua \
     && luarocks --lua-version=5.3 --lua-dir=/usr make docker-scm-1.rockspec \
-    && luarocks --lua-version=5.3 --lua-dir=/usr install serpent
+    && luarocks --lua-version=5.3 --lua-dir=/usr install serpent \
+    && luac5.3 -p code/*.lua example/*.lua test/*.lua \
+    && lua test/docker_test.lua
 
 CMD ["/bin/bash"]
