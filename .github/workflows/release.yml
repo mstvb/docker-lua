@@ -31,6 +31,18 @@ jobs:
       - name: Install LuaRocks
         uses: leafo/gh-actions-luarocks@v5
 
+      - name: Install project dependencies
+        run: luarocks make docker-scm-1.rockspec
+
+      - name: Check Lua syntax
+        run: |
+          for file in code/*.lua example/*.lua test/*.lua; do
+            luac -p "$file" || exit 1
+          done
+
+      - name: Run tests
+        run: lua test/docker_test.lua
+
   docker:
     name: Build & push Docker image
     runs-on: ubuntu-latest

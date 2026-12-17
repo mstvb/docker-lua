@@ -23,7 +23,7 @@ local image_response, image_error = d:create_image({
 
 -- Check if the image was pulled successfully
 if not image_response then
-  error(image_error or 'Pulling %s from Docker Hub failed', image_name)
+  error(image_error or string.format('Pulling %s from Docker Hub failed', image_name))
 end
 
 -- Check if the image pull response indicates an error
@@ -41,7 +41,7 @@ local container_response, container_error = d:create_container({
 
 -- Check if the container was created successfully
 if not container_response then
-  error(container_error or 'Failed creating %s', container_name)
+  error(container_error or string.format('Failed creating %s', container_name))
 end
 
 -- Check if the container creation response indicates an error
@@ -56,7 +56,7 @@ local volume_response, volume_error = d:create_volume({
 })
 
 if not volume_response then
-  error(volume_error or 'Failed creating %s', volume_name)
+  error(volume_error or string.format('Failed creating %s', volume_name))
 end
 
 if volume_response.status >= 400 then

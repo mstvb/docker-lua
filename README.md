@@ -23,7 +23,7 @@ A Lua client for the Docker Engine API. It provides methods for containers, imag
 
 ## Status
 
-The library is a small HTTP client around Docker Engine endpoints. It has no separate test suite or compatibility matrix in the repository, so functionality should be validated against your Docker Engine version.
+The library is a small HTTP client around Docker Engine endpoints. It includes a Lua test suite for constructor and HTTP behavior, while Docker Engine compatibility should also be validated against your installed Engine version.
 
 The default API version is `v1.40` (the minimum supported API version for current Docker Engines). Docker compatibility varies by Engine release: use an API version supported by the installed Engine, and choose a newer version if that Engine requires it.
 
@@ -464,14 +464,14 @@ git push origin v1.0.0
 
 Use a prerelease tag such as `v1.0.0-beta.1` for GitHub prereleases.
 
-The workflow currently does not install project dependencies or run a test command during the `test` matrix job. It should not be treated as proof of API compatibility.
+The workflow installs project dependencies, runs Lua syntax checks and the Lua test suite, and only then builds and publishes the Docker image.
 
 ## Known limitations
 
 - Uses Unix socket paths with `lua-http`; native Windows named pipes are unsupported.
 - Defaults to Docker API `v1.40`; use a newer version if required by the installed Engine.
 - HTTP status codes and JSON/streaming response bodies are not fully abstracted.
-- There is no complete method coverage or formal test suite in the repository.
+- The test suite covers core request behavior, but does not yet provide complete method coverage.
 - Container archive operations, streaming output, and large binary bodies may require additional handling.
 - The package is marked as Lua 5.1-compatible, but Lua dependencies and Docker Engine versions may impose additional constraints.
 
