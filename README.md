@@ -366,8 +366,7 @@ Install `serpent` and the library dependencies, then run from the repository roo
 
 ```sh
 luarocks install serpent
-lua example/example.lua
-lua example/custom.lua
+lua example/create.lua
 ```
 
 The basic example creates and starts an Alpine container, so Docker must have permission to pull or already contain `alpine:latest`. It uses `assert()`, meaning a Docker or API failure stops execution.
@@ -436,12 +435,14 @@ See [`SECURITY.md`](./SECURITY.md) for the project's vulnerability reporting pol
 
 ```text
 code/docker.lua                 # Library implementation
-example/example.lua             # Container and image example
-example/custom.lua              # Custom API request example
-example/utils.lua               # Formatting helpers
+example/create.lua              # Container, Volume and Image example
+example/format.lua              # Format Output from (Lua Tables)
 docker-scm-1.rockspec           # LuaRocks package definition
 .github/workflows/release.yml   # Tag-based release workflow
 SECURITY.md                     # Security policy
+CHANGELOG.md                    # Release Notes
+.gitignore                      # Files and Directories to Ignore with Git
+.dockerignore                   # Files and Directories to Ignore with Docker 
 ```
 
 ### Manual smoke check

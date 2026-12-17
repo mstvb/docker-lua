@@ -18,14 +18,14 @@ Unix socket into the container:
 ```sh
 docker run --rm \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  docker-lua lua5.3 example/custom.lua
+  docker-lua lua5.3 example/create.lua
 ```
 
 The image is also built and published to GitHub Container Registry when a
 version tag (`v*`) is pushed. Use the corresponding version tag, for example:
 
 ```sh
-docker pull ghcr.io/mstvb/docker-lua:1.0.0
+docker pull ghcr.io/mstvb/docker-lua:1.2.0
 ```
 
 **Security:** Access to the Docker socket is effectively root-equivalent on the
